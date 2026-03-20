@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>ぽこぽこクラッシュ</title>
+    <meta name="description" content="タップでブロックを破壊！連鎖爽快アクションゲーム「ぽこぽこクラッシュ」">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- タイトル画面 -->
+    <div id="title-screen" class="screen active">
+        <div class="title-bg-effects">
+            <div class="floating-block fb-1"></div>
+            <div class="floating-block fb-2"></div>
+            <div class="floating-block fb-3"></div>
+            <div class="floating-block fb-4"></div>
+            <div class="floating-block fb-5"></div>
+            <div class="floating-block fb-6"></div>
+        </div>
+        <div class="title-content">
+            <h1 class="game-title">
+                <span class="title-poko">ぽこぽこ</span>
+                <span class="title-crash">クラッシュ</span>
+            </h1>
+            <p class="title-subtitle">ただただ、はじける。それだけ。</p>
+            
+            <!-- モード選択 (スマホ向け設計に特化) -->
+            <div class="mode-selector">
+                <input type="radio" id="mode-domino" name="game-mode" value="domino" checked>
+                <label for="mode-domino">ドミノ</label>
+                
+                <input type="radio" id="mode-crash" name="game-mode" value="crash">
+                <label for="mode-crash">クラッシュ</label>
+
+                <input type="radio" id="mode-swipe" name="game-mode" value="swipe">
+                <label for="mode-swipe">スワイプ</label>
+            </div>
+
+            <!-- サウンド選択 -->
+            <div class="mode-selector" style="margin-top: 10px;">
+                <input type="radio" id="sound-puni" name="sound-mode" value="puni" checked>
+                <label for="sound-puni">ぷにぷに</label>
+
+                <input type="radio" id="sound-tonton" name="sound-mode" value="tonton">
+                <label for="sound-tonton">とんとん</label>
+
+                <input type="radio" id="sound-panpan" name="sound-mode" value="panpan">
+                <label for="sound-panpan">ぱんぱん</label>
+
+                <input type="radio" id="sound-konkon" name="sound-mode" value="konkon">
+                <label for="sound-konkon">こんこん</label>
+
+                <input type="radio" id="sound-penpen" name="sound-mode" value="penpen">
+                <label for="sound-penpen">ぺんぺん</label>
+            </div>
+
+            <button id="start-btn" class="btn-start">
+                <span class="btn-text">ゲームスタート</span>
+                <span class="btn-icon">💥</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ゲーム画面 -->
+    <div id="game-screen" class="screen">
+        <!-- ヘッダーUI -->
+        <div id="game-header">
+            <div class="header-left">
+                <div class="score-container">
+                    <span class="label">SCORE</span>
+                    <span class="value" id="score-display">0</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="combo-container" id="combo-container">
+                    <span class="combo-value" id="combo-display">0</span>
+                    <span class="combo-label">COMBO</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="fever-gauge-container">
+                    <div class="fever-gauge-bg">
+                        <div class="fever-gauge-fill" id="fever-gauge"></div>
+                    </div>
+                    <span class="fever-label" id="fever-label">FEVER</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ブロックエリア -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- エフェクトレイヤー -->
+        <div id="effect-layer"></div>
+
+        <!-- コンボポップアップ -->
+        <div id="combo-popup" class="combo-popup hidden"></div>
+
+        <!-- フィーバー演出 -->
+        <div id="fever-overlay" class="fever-overlay hidden"></div>
+
+        <!-- キャラクターエリア -->
+        <div id="character-area">
+            <div id="character" class="character">
+                <div class="char-body">
+                    <div class="char-face">
+                        <div class="char-eye left"></div>
+                        <div class="char-eye right"></div>
+                        <div class="char-mouth"></div>
+                    </div>
+                    <div class="char-arm left" id="char-arm-left"></div>
+                    <div class="char-arm right" id="char-arm-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ポーズボタン -->
+        <button id="pause-btn" class="pause-btn">⏸</button>
+    </div>
+
+    <!-- ポーズ画面 -->
+    <div id="pause-screen" class="screen overlay">
+        <div class="pause-content">
+            <h2>⏸ PAUSE</h2>
+            <div class="pause-message">
+                <span>一休みして、またポコポコしましょう。</span>
+            </div>
+            <button id="resume-btn" class="btn-resume">つづける</button>
+            <button id="quit-btn" class="btn-quit">タイトルへ</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
